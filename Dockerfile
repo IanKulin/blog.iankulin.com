@@ -10,7 +10,7 @@ COPY package*.json ./
 RUN npm ci
 COPY --from=hugo-builder /src/public ./public
 RUN npx pagefind --site public --root-selector "main.layout__main" \
- && rm -rf public/images public/og
+ && find public/images public/og -type f ! -name '*_hu_*' -delete
 
 FROM nginx:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
